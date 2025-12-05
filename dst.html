@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>درب الجهاد</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        /* الخلفية (الصورة) */
+        .bg-wrapper {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+        }
+
+        .bg-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.5); /* تعتيم بسيط ليظهر الزر بوضوح */
+        }
+
+        /* الحاوية الرئيسية */
+        .content {
+            position: relative;
+            text-align: center;
+            color: #fff;
+        }
+
+        /* زر تشغيل الصوت */
+        .audio-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            background: rgba(0, 0, 0, 0.55);
+            color: #fff;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+            box-shadow: 0 0 18px rgba(0, 0, 0, 0.6);
+        }
+
+        .audio-button:hover {
+            background: rgba(255, 255, 255, 0.06);
+            transform: translateY(-1px);
+            box-shadow: 0 0 28px rgba(0, 0, 0, 0.8);
+        }
+
+        .audio-button:active {
+            transform: translateY(0);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.7);
+        }
+
+        /* أيقونة التشغيل */
+        .play-icon {
+            width: 0;
+            height: 0;
+            border-left: 13px solid #fff;
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+        }
+
+        /* أيقونة الإيقاف المؤقت */
+        .pause-icon {
+            display: inline-flex;
+            gap: 4px;
+        }
+
+        .pause-icon span {
+            width: 3px;
+            height: 16px;
+            background-color: #fff;
+            border-radius: 999px;
+            display: block;
+        }
+
+        .button-text {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .button-main-label {
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .button-sub-label {
+            font-size: 11px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الخلفية (الصورة) -->
+    <div class="bg-wrapper">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Flag_of_Jihad.svg/1200px-Flag_of_Jihad.svg.png" alt="صورة الموقع">
+    </div>
+
+    <!-- المحتوى (زر الصوت) -->
+    <div class="content">
+        <button class="audio-button" id="audioToggle">
+            <div class="play-icon" id="iconPlay"></div>
+            <div class="pause-icon" id="iconPause" style="display: none;">
+                <span></span><span></span>
+            </div>
+            <div class="button-text">
+                <span class="button-main-label">تشغيل الصوت</span>
+                <span class="button-sub-label">اضغط للاستماع</span>
+            </div>
+        </button>
+    </div>
+
+    <!-- عنصر الصوت (مخفي بدون تحكم افتراضي) -->
+    <audio id="bgAudio" src="sarfe.mp3" loop></audio>
+
+    <script>
+        const audio = document.getElementById('bgAudio');
+        const toggleButton = document.getElementById('audioToggle');
+        const iconPlay = document.getElementById('iconPlay');
+        const iconPause = document.getElementById('iconPause');
+        const mainLabel = document.querySelector('.button-main-label');
+        const subLabel = document.querySelector('.button-sub-label');
+
+        let isPlaying = false;
+
+        toggleButton.addEventListener('click', async () => {
+            try {
+                if (!isPlaying) {
+                    await audio.play();
+                    isPlaying = true;
+                    iconPlay.style.display = 'none';
+                    iconPause.style.display = 'inline-flex';
+                    mainLabel.textContent = 'إيقاف الصوت';
+                    subLabel.textContent = 'اضغط للإيقاف';
+                } else {
+                    audio.pause();
+                    isPlaying = false;
+                    iconPlay.style.display = 'block';
+                    iconPause.style.display = 'none';
+                    mainLabel.textContent = 'تشغيل الصوت';
+                    subLabel.textContent = 'اضغط للاستماع';
+                }
+            } catch (e) {
+                console.error(e);
+                subLabel.textContent = 'تحقق من إعدادات المتصفح';
+            }
+        });
+    </script>
+
+</body>
+</html>
